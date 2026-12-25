@@ -1,0 +1,73 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "gray:0.09693,1.00000",
+      "srgb:0.14902,0.14902,0.14902,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.5,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.5,
+        "y" : 0.7
+      }
+    }
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : "automatic",
+          "image-name" : "TX.png",
+          "name" : "TX",
+          "position" : {
+            "scale" : 0.66,
+            "translation-in-points" : [
+              -61.80302587031497,
+              -226.90000000000032
+            ]
+          }
+        },
+        {
+          "image-name" : "5DR.png",
+          "name" : "5DR",
+          "position" : {
+            "scale" : 0.66,
+            "translation-in-points" : [
+              -13.603025870314923,
+              214.5191828837318
+            ]
+          }
+        },
+        {
+          "glass" : false,
+          "image-name" : "Earth.png",
+          "name" : "Earth",
+          "position" : {
+            "scale" : 0.66,
+            "translation-in-points" : [
+              0,
+              144.0999999999998
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
