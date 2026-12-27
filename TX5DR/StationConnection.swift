@@ -10,7 +10,7 @@ final class StationConnection {
     enum Phase: Equatable { case connecting, ready, failed(StationProblem) }
 
     private(set) var phase = Phase.connecting
-    /// Set when the saved sign-in did not work; the station's own login page is shown.
+    /// The page can still restore its own session after automatic sign-in fails.
     var signInProblem: StationProblem?
     private(set) var pages: StationPages?
     /// The station stopped answering while its page is open.
@@ -19,6 +19,8 @@ final class StationConnection {
 
     @ObservationIgnored private var gateway: LocalGateway?
     @ObservationIgnored private var session: StationSession?
+    @ObservationIgnored private var access: StationIdentity.Access?
+    @ObservationIgnored private var renewal: Task<Void, Never>?
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var suspended = false
     @ObservationIgnored private var monitor: NWPathMonitor?
@@ -52,15 +54,19 @@ final class StationConnection {
     }
 
     private func connect() async throws {
+        guard !StationSignOut.pending(profile.id) else { throw StationProblem.signOutFailed }
         let client = StationClient(address: profile.address, pinned: profile.pinnedFingerprint)
         let identity = try await verify(client)
+        try Task.checkCancellation()
         if profile.instanceID != identity.instanceID || profile.hostVersion != identity.hostVersion {
             profile.instanceID = identity.instanceID
             profile.hostVersion = identity.hostVersion
             try? library.save(profile)
         }
-        session = identity.authEnabled ? await logIn(client) : nil
+        access = identity.access
+        let initial = try await logIn(client, identity: identity)
         try Task.checkCancellation()
+        session = initial
 
         let gateway = LocalGateway(address: profile.address, pinned: profile.pinnedFingerprint, port: profile.gatewayPort)
         self.gateway = gateway
@@ -72,6 +78,23 @@ final class StationConnection {
         try Task.checkCancellation()
 
         let pages = StationPages(gateway: gateway, station: profile)
+        pages.onSessionEvent = { [weak self, weak pages] event in
+            guard let self, let pages, self.pages === pages else { throw CancellationError() }
+            // The page now owns the session. Neither a pending renewal nor a
+            // future page load may reapply our previous sign-in.
+            let wasAutomatic = self.session != nil
+            self.endAutomaticSession()
+            if event == .signedOut {
+                try StationSignOut.begin(self.profile.id)
+                try StationSignOut.finish(self.profile.id)
+                return false
+            }
+            let automatic = try CredentialVault.credential(for: self.profile.id) != nil
+            if event == .invalidated && wasAutomatic {
+                self.signInProblem = .automaticLoginRejected(guestAvailable: self.access == .guestAvailable)
+            }
+            return automatic
+        }
         pages.onFailure = { [weak self] problem in
             self?.work?.cancel()
             self?.closePages()
@@ -85,6 +108,7 @@ final class StationConnection {
         await pages.open(storage: profile.id, accessCookie: gateway.accessCookie, session: session)
         try Task.checkCancellation()
         self.pages = pages
+        scheduleRenewal()
     }
 
     /// Checks who answers before anything else is sent: whoever took over the
@@ -95,11 +119,38 @@ final class StationConnection {
         return identity
     }
 
-    private func logIn(_ client: StationClient) async -> StationSession? {
-        guard let credential = CredentialVault.credential(for: profile.id) else { return nil }
-        do { return try await client.logIn(credential) } catch {
-            signInProblem = StationProblem(error)
+    private func logIn(_ client: StationClient, identity: StationIdentity) async throws -> StationSession? {
+        guard identity.authEnabled, let credential = try CredentialVault.credential(for: profile.id) else { return nil }
+        let previous = session
+        do { return try await client.logIn(credential) }
+        catch StationError.credentialsRejected {
+            try Task.checkCancellation()
+            guard session == previous else { return nil }
+            signInProblem = .automaticLoginRejected(guestAvailable: identity.access == .guestAvailable)
             return nil
+        } catch StationError.tooManyAttempts {
+            try Task.checkCancellation()
+            guard session == previous else { return nil }
+            signInProblem = .tooManyAttempts
+            return nil
+        }
+    }
+
+    private func endAutomaticSession() {
+        renewal?.cancel()
+        renewal = nil
+        session = nil
+        pages?.setSignIn(nil)
+    }
+
+    private func scheduleRenewal() {
+        renewal?.cancel()
+        guard let expiry = session?.expiresAt, expiry.timeIntervalSinceNow > 1 else { return }
+        renewal = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(expiry.timeIntervalSinceNow)) }
+            catch { return }
+            guard let self, !self.suspended, self.session?.expiresAt == expiry else { return }
+            self.relink()
         }
     }
 
@@ -111,6 +162,7 @@ final class StationConnection {
     func suspend() {
         guard !suspended else { return }
         suspended = true
+        renewal?.cancel()
         work?.cancel()
         pages?.muteMicrophones()
         guard let gateway else { return }
@@ -135,23 +187,22 @@ final class StationConnection {
     private func relink() {
         guard phase == .ready, let gateway, let pages else { return }
         work?.cancel()
+        renewal?.cancel()
         gateway.stop()
         work = Task {
             let client = StationClient(address: profile.address, pinned: profile.pinnedFingerprint)
             var delay = 0.5
             while !Task.isCancelled {
                 do {
-                    _ = try await verify(client)
+                    let identity = try await verify(client)
                     try Task.checkCancellation()
-                    if let expiry = session?.expiresAt, expiry.timeIntervalSinceNow < 24 * 3600, let renewed = await logIn(client) {
-                        session = renewed
-                        pages.setSignIn(renewed)
-                        try await gateway.start()
-                        pages.reloadAll()
-                    } else {
-                        try Task.checkCancellation()
-                        try await gateway.start()
-                    }
+                    access = identity.access
+                    let reload = try await renewIfNeeded(client, identity: identity, pages: pages)
+                    try Task.checkCancellation()
+                    try await gateway.start()
+                    try Task.checkCancellation()
+                    if reload { pages.reloadAll() }
+                    scheduleRenewal()
                     return
                 } catch StationError.connection(.unreachable), StationError.connection(.timedOut) {
                     try? await Task.sleep(for: .seconds(delay))
@@ -161,6 +212,27 @@ final class StationConnection {
                 }
             }
         }
+    }
+
+    private func renewIfNeeded(_ client: StationClient, identity: StationIdentity, pages: StationPages) async throws -> Bool {
+        guard identity.authEnabled else {
+            endAutomaticSession()
+            return false
+        }
+        guard let old = session, let expiry = old.expiresAt, expiry.timeIntervalSinceNow < 24 * 3600 else { return false }
+        let renewed = try await logIn(client, identity: identity)
+        try Task.checkCancellation()
+        guard session == old else { return false }
+        guard let renewed, await pages.replaceSession(old, with: renewed) else {
+            try Task.checkCancellation()
+            endAutomaticSession()
+            return false
+        }
+        try Task.checkCancellation()
+        guard session == old else { return false }
+        pages.setSignIn(nil)
+        session = renewed
+        return true
     }
 
     /// Relinks when the device moves to another network. Without this the old
@@ -184,6 +256,7 @@ final class StationConnection {
 
     private func closePages() {
         work?.cancel()
+        endAutomaticSession()
         pages?.closeAll()
         pages = nil
         gateway?.stop()

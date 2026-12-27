@@ -53,19 +53,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TX-5DR scans a station's QR code to add it."
+            "value": "Scan a TX-5DR QR code to add a station or fill in its sign-in token."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "TX-5DR 需要扫描台站二维码来添加台站。"
+            "value": "扫描 TX-5DR 二维码来添加台站或填入登录令牌。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "TX-5DR はステーションの QR コードを読み取って追加します。"
+            "value": "TX-5DR の QR コードを読み取ってステーションを追加したり、ログイントークンを入力したりします。"
           }
         }
       }

@@ -28,6 +28,26 @@ import Testing
         #expect(throws: StationInput.ParseError.self) { try StationInput.parse(input) }
     }
 
+    @Test func tokenScanKeepsTheVerifiedOrigin() throws {
+        let station = try StationInput.parse("https://radio.local:443").address
+        #expect(try StationInput.token(from: "https://RADIO.local/?auth_token=a%2Bb%3D", for: station) == "a+b=")
+        for address in ["https://other.local", "http://radio.local:443", "https://radio.local:8443"] {
+            #expect(throws: StationInput.TokenScanError.differentAddress) {
+                try StationInput.token(from: address + "?auth_token=sample", for: station)
+            }
+        }
+        for code in ["https://radio.local", "https://radio.local/?auth_token=%20"] {
+            #expect(throws: StationInput.TokenScanError.missingToken) {
+                try StationInput.token(from: code, for: station)
+            }
+        }
+        for code in ["not a QR link", "https://radio.local/?auth_token=a&auth_token=b", "https://radio.local/path"] {
+            #expect(throws: StationInput.TokenScanError.invalidCode) {
+                try StationInput.token(from: code, for: station)
+            }
+        }
+    }
+
     @Test func privateNetworks() {
         func isPrivate(_ host: String) -> Bool { StationAddress(isSecure: false, host: host, port: 80).isPrivateNetwork }
         #expect(isPrivate("192.168.1.2") && isPrivate("10.0.0.1") && isPrivate("172.20.0.1") && isPrivate("100.100.1.1") && isPrivate("tx.local") && isPrivate("fd00::1"))

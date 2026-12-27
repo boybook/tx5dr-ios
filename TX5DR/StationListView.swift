@@ -6,6 +6,10 @@ struct StationListView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
+    @State private var searchSettled = false
+    @State private var scanning = false
+    @State private var scanned: String?
+    @State private var helping = false
     @State private var editor: StationEditor.Mode?
     @State private var open: StationProfile?
     @State private var pendingOpen: StationProfile?
@@ -14,17 +18,39 @@ struct StationListView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                if !library.profiles.isEmpty {
-                    Section("My stations") {
-                        ForEach(library.profiles) { profile in savedRow(profile) }
+            Group {
+                if library.profiles.isEmpty {
+                    StationWelcome(scan: { scanning = true }, enterAddress: { editor = .new(nil) }, help: { helping = true }) {
+                        nearbyRows
+                    }
+                } else {
+                    List {
+                        Section("My stations") {
+                            ForEach(library.profiles) { profile in savedRow(profile) }
+                        }
+                        Section {
+                            nearbyRows
+                        } header: { Text("On this network") } footer: {
+                            Button("Connection help") { helping = true }
+                        }
                     }
                 }
-                nearbySection
             }
             .navigationTitle("Stations")
             .toolbar {
                 Button("Add station", systemImage: "plus") { editor = .new(nil) }
+            }
+        }
+        .sheet(isPresented: $helping) { StationHelp() }
+        .sheet(isPresented: $scanning, onDismiss: {
+            if let scanned {
+                editor = .new(scanned)
+                self.scanned = nil
+            }
+        }) {
+            ScannerSheet { value in
+                scanned = value
+                scanning = false
             }
         }
         .sheet(item: $editor, onDismiss: { open = pendingOpen; pendingOpen = nil }) { mode in
@@ -41,6 +67,12 @@ struct StationListView: View {
         }
         .alert("The station could not be removed", isPresented: $removalFailed) {}
         .task { library.removeUnusedPageData() }
+        .task(id: library.discovery.status) {
+            searchSettled = false
+            guard library.discovery.status == .searching else { return }
+            do { try await Task.sleep(for: .seconds(4)) } catch { return }
+            searchSettled = true // Discovery continues while the list is visible.
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active: if open == nil { library.discovery.start() }
@@ -66,13 +98,19 @@ struct StationListView: View {
         }
     }
 
-    private var nearbySection: some View {
-        Section {
-            ForEach(library.nearby) { station in
-                Button { editor = .new(station.address) } label: {
-                    StationRow(title: station.label, subtitle: station.address.hostHeader, isSecure: station.address.isSecure)
-                }
+    @ViewBuilder private var nearbyRows: some View {
+        let firstRun = library.profiles.isEmpty
+        let nearby = library.nearby
+        ForEach(nearby) { station in
+            if firstRun && station.id != nearby.first?.id { Divider().padding(.leading, 52) }
+            Button { editor = .new(station.address.origin) } label: {
+                StationRow(title: station.label, subtitle: station.address.hostHeader,
+                           isSecure: station.address.isSecure, adding: firstRun)
+                    .padding(firstRun ? 16 : 0)
+                    .contentShape(.rect)
             }
+        }
+        Group {
             switch library.discovery.status {
             case .denied:
                 VStack(alignment: .leading, spacing: 8) {
@@ -82,18 +120,21 @@ struct StationListView: View {
             case .failed:
                 Button("Search again", systemImage: "arrow.clockwise") { library.discovery.stop(); library.discovery.start() }
             case .idle, .searching:
-                if library.nearby.isEmpty {
+                if nearby.isEmpty {
                     HStack(spacing: 10) {
-                        ProgressView()
-                        Text("Searching the local network…").foregroundStyle(.secondary)
+                        if searchSettled {
+                            Label("No stations found yet", systemImage: "antenna.radiowaves.left.and.right")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ProgressView()
+                            Text("Searching the local network…").foregroundStyle(.secondary)
+                        }
+                        Spacer()
                     }
                 }
             }
-        } header: {
-            Text("Nearby")
-        } footer: {
-            Text("Stations in Docker, on Android or set to public access don't announce themselves. Add them by address or QR code.")
         }
+        .padding(firstRun ? 16 : 0)
     }
 }
 
@@ -101,19 +142,24 @@ private struct StationRow: View {
     let title: String
     let subtitle: String
     let isSecure: Bool
+    var adding = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: adding ? 8 : 12) {
             Image(systemName: "antenna.radiowaves.left.and.right").foregroundStyle(Color.accentColor).frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).foregroundStyle(Color.primary)
                 HStack(spacing: 4) {
                     if isSecure { Image(systemName: "lock.fill").accessibilityLabel("Encrypted") }
-                    Text(subtitle)
+                    Text(subtitle).multilineTextAlignment(.leading)
                 }
                 .font(.footnote).foregroundStyle(Color.secondary)
             }
-            Spacer()
+            Spacer(minLength: 0)
+            if adding && !typeSize.isAccessibilitySize {
+                Text("Review and add").font(.subheadline).foregroundStyle(.tint).layoutPriority(1)
+            }
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color(.tertiaryLabel))
         }
         .contentShape(.rect)

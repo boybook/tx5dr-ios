@@ -1,9 +1,22 @@
 import AVFoundation
 import SwiftUI
+import StationKit
 
 /// Scans the QR code of a station's share link.
 struct ScannerSheet: View {
-    let onScan: (String) -> Void
+    private let tokenFor: StationAddress?
+    private let onScan: (String) -> Void
+    @State private var rejection: StationInput.TokenScanError?
+
+    init(onScan: @escaping (String) -> Void) {
+        tokenFor = nil
+        self.onScan = onScan
+    }
+
+    init(tokenFor address: StationAddress, onToken: @escaping (String) -> Void) {
+        tokenFor = address
+        onScan = onToken
+    }
 
     private enum Access { case pending, ready, denied, unavailable }
     @Environment(\.dismiss) private var dismiss
@@ -17,12 +30,12 @@ struct ScannerSheet: View {
                 switch access {
                 case .pending: ProgressView()
                 case .ready:
-                    CameraView(onScan: onScan, isInterrupted: $isInterrupted)
+                    CameraView(onScan: accept, isInterrupted: $isInterrupted)
                         .ignoresSafeArea(edges: .bottom)
                         .overlay {
                             if isInterrupted {
                                 ContentUnavailableView("The camera is paused", systemImage: "camera.fill",
-                                                       description: Text("Make TX-5DR fill the screen to scan, or enter the address by hand."))
+                                                       description: Text("Make TX-5DR fill the screen to scan, or enter the details manually."))
                                     .background(.background)
                             }
                         }
@@ -30,16 +43,27 @@ struct ScannerSheet: View {
                     ContentUnavailableView {
                         Label("Camera access is off", systemImage: "camera.fill")
                     } description: {
-                        Text("Allow TX-5DR to use the camera in Settings, or enter the address by hand.")
+                        if tokenFor != nil {
+                            Text("Allow camera access in Settings or enter the access token manually.")
+                        } else {
+                            Text("Allow TX-5DR to use the camera in Settings, or enter the address by hand.")
+                        }
                     } actions: {
                         Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
                     }
                 case .unavailable:
                     ContentUnavailableView("No camera available", systemImage: "camera.fill",
-                                           description: Text("Enter the address or paste the share link instead."))
+                                           description: tokenFor == nil ? Text("Enter the address or paste the share link instead.") : Text("Enter the access token manually."))
                 }
             }
-            .navigationTitle("Scan QR code")
+            .safeAreaInset(edge: .bottom) {
+                if tokenFor != nil, access == .ready, !isInterrupted {
+                    tokenHint
+                        .font(.callout).multilineTextAlignment(.center)
+                        .padding().frame(maxWidth: .infinity).background(.regularMaterial)
+                }
+            }
+            .navigationTitle(tokenFor == nil ? LocalizedStringKey("Scan QR code") : LocalizedStringKey("Scan token QR code"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
@@ -48,10 +72,42 @@ struct ScannerSheet: View {
             access = await AVCaptureDevice.requestAccess(for: .video) ? .ready : .denied
         }
     }
+
+    @ViewBuilder private var tokenHint: some View {
+        switch rejection {
+        case .missingToken:
+            Text("This code only contains an address. Turn on “Auto sign-in via QR” and scan the updated code.")
+        case .differentAddress:
+            Text("The address doesn’t match. Scan a code for the verified address or use Change address.")
+        case .invalidCode:
+            Text("Scan a TX-5DR QR code that includes a token.")
+        case nil:
+            Text("Wait for the token name below the QR code before scanning. Keep this code private.")
+        }
+    }
+
+    /// Continue scanning after a rejected code so the user can switch on
+    /// token sharing without dismissing the camera or losing the form.
+    private func accept(_ text: String) -> Bool {
+        if let tokenFor {
+            do {
+                onScan(try StationInput.token(from: text, for: tokenFor))
+            } catch {
+                if rejection != error {
+                    rejection = error
+                    UINotificationFeedbackGenerator().notificationOccurred(.warning)
+                }
+                return false
+            }
+        } else {
+            onScan(text)
+        }
+        return true
+    }
 }
 
 private struct CameraView: UIViewControllerRepresentable {
-    let onScan: (String) -> Void
+    let onScan: (String) -> Bool
     @Binding var isInterrupted: Bool
     func makeUIViewController(context: Context) -> CameraController {
         CameraController(onScan: onScan) { isInterrupted = !$0 }
@@ -60,7 +116,7 @@ private struct CameraView: UIViewControllerRepresentable {
 }
 
 private final class CameraController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
-    private let onScan: (String) -> Void
+    private let onScan: (String) -> Bool
     private let onAvailabilityChange: (Bool) -> Void
     private var availabilityObservers: [NSObjectProtocol] = []
     private let session = AVCaptureSession()
@@ -70,7 +126,7 @@ private final class CameraController: UIViewController, AVCaptureMetadataOutputO
     private var rotationObservation: NSKeyValueObservation?
     private var finished = false
 
-    init(onScan: @escaping (String) -> Void, onAvailabilityChange: @escaping (Bool) -> Void) {
+    init(onScan: @escaping (String) -> Bool, onAvailabilityChange: @escaping (Bool) -> Void) {
         self.onScan = onScan
         self.onAvailabilityChange = onAvailabilityChange
         super.init(nibName: nil, bundle: nil)
@@ -143,8 +199,8 @@ private final class CameraController: UIViewController, AVCaptureMetadataOutputO
 
     func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput objects: [AVMetadataObject], from connection: AVCaptureConnection) {
         guard !finished, let text = objects.compactMap({ ($0 as? AVMetadataMachineReadableCodeObject)?.stringValue }).first else { return }
+        guard onScan(text) else { return }
         finished = true
         UINotificationFeedbackGenerator().notificationOccurred(.success)
-        onScan(text)
     }
 }

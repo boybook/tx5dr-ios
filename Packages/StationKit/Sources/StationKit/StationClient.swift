@@ -6,6 +6,29 @@ public struct StationIdentity: Equatable, Sendable {
     public let instanceID: String
     public let hostVersion: String
     public let authEnabled: Bool
+    public let allowPublicViewing: Bool
+
+    public enum Access: Sendable { case open, guestAvailable, loginRequired }
+
+    public var access: Access {
+        guard authEnabled else { return .open }
+        return allowPublicViewing ? .guestAvailable : .loginRequired
+    }
+
+    public func initialCredential(sharedToken: String?, saved: StationCredential?) -> StationCredential? {
+        guard authEnabled else { return nil }
+        return sharedToken.map(StationCredential.token) ?? saved
+    }
+}
+
+/// A hidden or unchanged form never writes to the credential vault.
+public enum CredentialChange: Equatable, Sendable {
+    case keep, remove, replace(StationCredential)
+
+    public init(authEnabled: Bool, saved: StationCredential?, selected: StationCredential?) {
+        guard authEnabled, selected != saved else { self = .keep; return }
+        self = selected.map(Self.replace) ?? .remove
+    }
 }
 
 public enum StationError: Error, Equatable {
@@ -40,7 +63,10 @@ public struct StationClient: Sendable {
 
     public func identity() async throws -> StationIdentity {
         struct Payload: Decodable {
-            struct Auth: Decodable { let enabled: Bool }
+            struct Auth: Decodable {
+                let enabled: Bool
+                let allowPublicViewing: Bool?
+            }
             let identityVersion: Int
             let product: String
             let instanceId: String
@@ -54,7 +80,8 @@ public struct StationClient: Sendable {
               payload.product == "tx5dr", payload.identityVersion == 1, UUID(uuidString: payload.instanceId) != nil else {
             throw StationError.notAStation
         }
-        return StationIdentity(instanceID: payload.instanceId.lowercased(), hostVersion: payload.hostVersion, authEnabled: payload.auth.enabled)
+        return StationIdentity(instanceID: payload.instanceId.lowercased(), hostVersion: payload.hostVersion, authEnabled: payload.auth.enabled,
+                               allowPublicViewing: payload.auth.allowPublicViewing ?? false)
     }
 
     /// The name the station's administrator gave it, or its callsign; nil when neither is set.

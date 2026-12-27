@@ -40,9 +40,22 @@ final class StationLibrary {
         profiles = updated
     }
 
+    func save(_ profile: StationProfile, change: CredentialChange, previous: StationCredential?) throws {
+        switch change {
+        case .keep: return try save(profile)
+        case .replace(let credential): try CredentialVault.store(credential, for: profile.id)
+        case .remove: try CredentialVault.store(nil, for: profile.id)
+        }
+        do { try save(profile) } catch {
+            try CredentialVault.store(previous, for: profile.id)
+            throw error
+        }
+    }
+
     func remove(_ profile: StationProfile) throws {
         let updated = profiles.filter { $0.id != profile.id }
         try CredentialVault.store(nil, for: profile.id)
+        try StationSignOut.finish(profile.id)
         try store.save(updated)
         profiles = updated
         removeUnusedPageData()

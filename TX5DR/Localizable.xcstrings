@@ -33,6 +33,38 @@
         }
       }
     },
+    "Access token filled in from the QR code.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコードからアクセストークンを入力しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从二维码填入访问令牌。"
+          }
+        }
+      }
+    },
+    "Add and open": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加して開く"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加并打开"
+          }
+        }
+      }
+    },
     "Add station": {
       "localizations": {
         "ja": {
@@ -97,6 +129,102 @@
         }
       }
     },
+    "Allow camera access in Settings or enter the access token manually.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でカメラの使用を許可するか、アクセストークンを手動で入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在系统设置中允许使用相机，或手动输入访问令牌。"
+          }
+        }
+      }
+    },
+    "Allow local network access in Settings to find nearby stations.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近くのステーションを検出するには、設定でローカルネットワークへのアクセスを許可してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在系统设置中允许访问本地网络，以便发现附近的台站。"
+          }
+        }
+      }
+    },
+    "Ask the station administrator for a share link. If the station is set to local access only, the administrator can enable LAN sharing and save the settings.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理者に共有リンクを依頼してください。接続がローカルのみに制限されている場合は、管理者が LAN 共有を有効にして設定を保存する必要があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以向台站管理员索取分享链接。如果台站仅允许本机访问，请管理员启用局域网共享并保存设置。"
+          }
+        }
+      }
+    },
+    "Authentication is off. This station can be operated without signing in.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認証は無効です。ログインせずにこのステーションを操作できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此台站未启用身份验证，无需登录即可操作。"
+          }
+        }
+      }
+    },
+    "Automatic sign-in": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ログイン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动登录"
+          }
+        }
+      }
+    },
+    "Automatic sign-in failed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ログインに失敗しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动登录失败"
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "ja": {
@@ -157,6 +285,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Cannot access saved sign-in": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存した認証情報にアクセスできません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问保存的登录信息"
+          }
+        }
+      }
+    },
+    "Change address": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレスを変更"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改地址"
           }
         }
       }
@@ -241,6 +401,38 @@
         }
       }
     },
+    "Connect again to check the station’s sign-in settings.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再接続してステーションのログイン設定を確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请重新连接以检查台站的登录设置。"
+          }
+        }
+      }
+    },
+    "Connect your radio to a computer and start TX-5DR.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無線機をパソコンに接続し、TX-5DR を起動します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将电台接到电脑上，启动 TX-5DR。"
+          }
+        }
+      }
+    },
     "Connecting…": {
       "localizations": {
         "ja": {
@@ -257,6 +449,54 @@
         }
       }
     },
+    "Connection help": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続ヘルプ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接帮助"
+          }
+        }
+      }
+    },
+    "Continue only if you have verified the new fingerprint with the station administrator.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステーション管理者に新しいフィンガープリントを確認し、一致する場合のみ続けてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先与台站管理员核对新证书指纹，确认一致后再继续。"
+          }
+        }
+      }
+    },
+    "Control your radio remotely": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無線機をリモート操作"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远程操作电台"
+          }
+        }
+      }
+    },
     "Couldn't start the local connection": {
       "localizations": {
         "ja": {
@@ -269,6 +509,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "无法启动本地连接"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -305,6 +561,22 @@
         }
       }
     },
+    "Edit this station and choose Sign out again before connecting.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続する前にステーションを編集し、もう一度「ログアウト」を選択してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请编辑此台站，再次选择「退出登录」后再连接。"
+          }
+        }
+      }
+    },
     "Encrypted": {
       "localizations": {
         "ja": {
@@ -337,6 +609,54 @@
         }
       }
     },
+    "Enter address or paste link": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アドレス入力・リンク貼り付け"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入地址或粘贴链接"
+          }
+        }
+      }
+    },
+    "Enter the TX-5DR web address or paste a share link.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TX-5DR のウェブアドレスを入力するか、共有リンクを貼り付けてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 TX-5DR 网页地址，或粘贴分享链接。"
+          }
+        }
+      }
+    },
+    "Enter the access token manually.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセストークンを手動で入力してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请手动输入访问令牌。"
+          }
+        }
+      }
+    },
     "Enter the address or paste the share link instead.": {
       "localizations": {
         "ja": {
@@ -349,6 +669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "请输入地址，或粘贴分享链接。"
+          }
+        }
+      }
+    },
+    "For nearby stations, check that TX-5DR is running and both devices are on the same network.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近くのステーションを探すには、TX-5DR が起動し、両方の端末が同じネットワーク上にあることを確認してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找附近的台站时，请确认电脑已启动 TX-5DR，且两台设备在同一网络中。"
           }
         }
       }
@@ -369,6 +705,38 @@
         }
       }
     },
+    "Learn about TX-5DR, download the desktop app or read the user guide.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TX-5DR の紹介、デスクトップ版のダウンロード、使い方ガイドをご覧いただけます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解 TX-5DR、下载电脑客户端或查看使用指南。"
+          }
+        }
+      }
+    },
+    "Learn more": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳しく見る"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解更多"
+          }
+        }
+      }
+    },
     "Local network access is off": {
       "localizations": {
         "ja": {
@@ -385,18 +753,34 @@
         }
       }
     },
-    "Make TX-5DR fill the screen to scan, or enter the address by hand.": {
+    "Make TX-5DR fill the screen to scan, or enter the details manually.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "TX-5DR を全画面にしてスキャンするか、アドレスを手動で入力してください。"
+            "value": "TX-5DR を全画面表示にしてスキャンするか、手動で入力してください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请将 TX-5DR 放大到全屏后再扫描，或手动输入地址。"
+            "value": "请将 TX-5DR 切换到全屏后扫码，或手动输入。"
+          }
+        }
+      }
+    },
+    "More information": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細情報"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多信息"
           }
         }
       }
@@ -433,22 +817,6 @@
         }
       }
     },
-    "Nearby": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "近く"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "附近"
-          }
-        }
-      }
-    },
     "No TX-5DR station at this address": {
       "localizations": {
         "ja": {
@@ -481,6 +849,38 @@
         }
       }
     },
+    "No link icon or QR code?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコンや QR コードが見つからない場合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有链条图标或二维码？"
+          }
+        }
+      }
+    },
+    "No stations found yet": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステーションがまだ見つかりません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂未发现台站"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "ja": {
@@ -493,6 +893,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "好"
+          }
+        }
+      }
+    },
+    "On the computer, click the link icon next to UTC. Turn on “Auto sign-in via QR” in Network Access and select the token to share.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パソコンで UTC の隣のリンクアイコンを押し、「ネットワークアクセス」で「QRコードで自動ログイン」をオンにして、使用するトークンを選んでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在电脑端点击 UTC 旁的链条图标，在「网络访问」中开启「扫码自动登录」，选择要使用的令牌。"
+          }
+        }
+      }
+    },
+    "On the computer, click the link icon next to the UTC clock. Scan the QR code in Network access.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パソコンで UTC 時計の横のリンクアイコンを押すと、「ネットワークアクセス」に QR コードが表示されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在电脑端点击 UTC 时钟旁的链条图标，即可看到「网络访问」里的二维码。"
+          }
+        }
+      }
+    },
+    "On this network": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じネットワークのステーション"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同一网络中的台站"
           }
         }
       }
@@ -593,6 +1041,38 @@
         }
       }
     },
+    "Replace the trusted certificate?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信頼済みの証明書を置き換えますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换已信任的证书？"
+          }
+        }
+      }
+    },
+    "Review and add": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認して追加"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看并添加"
+          }
+        }
+      }
+    },
     "SHA-256 fingerprint": {
       "localizations": {
         "ja": {
@@ -641,6 +1121,22 @@
         }
       }
     },
+    "Saved in Keychain for automatic sign-in. On older stations, use Sign out in the app to stop it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認証情報をキーチェーンに保存して自動ログインします。旧バージョンのステーションではアプリからログアウトして停止してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "凭据将保存在钥匙串中，用于自动登录。连接旧版台站时，请在 App 中退出登录以停止自动登录。"
+          }
+        }
+      }
+    },
     "Scan QR code": {
       "localizations": {
         "ja": {
@@ -653,6 +1149,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "扫描二维码"
+          }
+        }
+      }
+    },
+    "Scan a TX-5DR QR code that includes a token.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トークンを含む TX-5DR の QR コードをスキャンしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请扫描包含令牌的 TX-5DR 二维码。"
+          }
+        }
+      }
+    },
+    "Scan token QR code": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トークンの QR コードをスキャン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描令牌二维码"
           }
         }
       }
@@ -705,34 +1233,18 @@
         }
       }
     },
-    "Sign in": {
+    "Sign in on the station page or edit the saved sign-in.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サインイン"
+            "value": "ステーションのページでログインするか、保存した認証情報を更新してください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "登录"
-          }
-        }
-      }
-    },
-    "Sign in on the station's own page. You will need to sign in again when it expires.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ステーションのページでサインインします。期限が切れたら再度サインインが必要です。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在台站网页里登录，过期后需要重新登录。"
+            "value": "请在台站内登录，或编辑台站更新登录信息。"
           }
         }
       }
@@ -753,6 +1265,70 @@
         }
       }
     },
+    "Sign out": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログアウト"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出登录"
+          }
+        }
+      }
+    },
+    "Sign out on this device to stop automatic sign-in and clear the station’s web session. Your preferences are kept.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末での自動ログインを停止し、ステーションのウェブセッションを消去します。表示設定は保持されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出后，此设备会停止自动登录并清除该台站的网页登录状态，保留界面偏好。"
+          }
+        }
+      }
+    },
+    "Sign out on this device?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末でログアウトしますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在此设备上退出登录？"
+          }
+        }
+      }
+    },
+    "Sign-in required. You can sign in after opening the station.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログインが必要です。ステーションを開いてからログインできます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此台站需要登录。打开后可在台站内登录。"
+          }
+        }
+      }
+    },
     "Sign-in was rejected": {
       "localizations": {
         "ja": {
@@ -765,6 +1341,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "登录被拒绝"
+          }
+        }
+      }
+    },
+    "Sign-out is incomplete": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログアウトが完了していません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出登录尚未完成"
+          }
+        }
+      }
+    },
+    "Some stations may not appear automatically. Enter the station’s web address or paste a share link.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動検出されない場合は、ステーションのウェブアドレスを入力するか、共有リンクを貼り付けてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分台站可能不会自动出现，请输入台站的网页地址或粘贴分享链接。"
           }
         }
       }
@@ -785,6 +1393,54 @@
         }
       }
     },
+    "Station access changed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステーションのアクセス設定が変更されました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台站访问设置已更改"
+          }
+        }
+      }
+    },
+    "Station not listed?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステーションが見つからない場合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到台站？"
+          }
+        }
+      }
+    },
+    "Station verified": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステーションを確認しました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已找到台站"
+          }
+        }
+      }
+    },
     "Stations": {
       "localizations": {
         "ja": {
@@ -801,50 +1457,34 @@
         }
       }
     },
-    "Stations in Docker, on Android or set to public access don't announce themselves. Add them by address or QR code.": {
+    "TX-5DR website": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docker、Android、公開アクセスのステーションは自動で表示されません。アドレスまたは QR コードで追加してください。"
+            "value": "TX-5DR 公式サイト"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Docker、Android 或设为公网访问的台站不会自动出现，请用地址或二维码添加。"
+            "value": "TX-5DR 官网"
           }
         }
       }
     },
-    "Stored in this device's Keychain and used to keep you signed in.": {
+    "The address doesn’t match. Scan a code for the verified address or use Change address.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この端末のキーチェーンに保存し、サインイン状態の維持に使用します。"
+            "value": "アドレスが一致しません。確認済みのアドレスの QR コードを読み取るか、戻って「アドレスを変更」を選んでください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存在本机钥匙串中，用于保持登录。"
-          }
-        }
-      }
-    },
-    "The QR code is in the station's settings, under user management. It also signs you in.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "QR コードはステーションの設定のユーザー管理にあります。スキャンするとサインインも行われます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "二维码在台站的“设置 > 用户管理”里，扫码后会同时登录。"
+            "value": "二维码地址不匹配。请扫描当前地址的令牌码，或返回选择「更改地址」。"
           }
         }
       }
@@ -861,6 +1501,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "此地址跳转到了别处"
+          }
+        }
+      }
+    },
+    "The app won’t sign in for you. The station page can keep its own session.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリは自動ログインしません。ステーションのウェブページではログイン状態が保持される場合があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 不会代你登录。台站网页仍可保留已有的登录状态。"
           }
         }
       }
@@ -897,18 +1553,50 @@
         }
       }
     },
-    "The station at this address is not the one you saved. Your sign-in was not sent. If you reinstalled the station, edit it and save again.": {
+    "The radio connects to a computer running TX-5DR. This device connects to that computer over the network.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアドレスのステーションは保存したものと異なります。サインイン情報は送信していません。再インストールした場合は、編集して保存し直してください。"
+            "value": "無線機を TX-5DR が動作するパソコンに接続し、この端末からネットワーク経由でパソコンに接続します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此地址的台站不是之前保存的那个，登录信息没有发送。如果重装过台站，请编辑后重新保存。"
+            "value": "电台连接运行 TX-5DR 的电脑，本设备通过网络连接这台电脑。"
+          }
+        }
+      }
+    },
+    "The saved credential will be removed. The station page may stay signed in.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存した認証情報を削除します。ステーションのウェブページではログイン状態が続く場合があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将移除保存的登录凭据。台站网页可能仍处于登录状态。"
+          }
+        }
+      }
+    },
+    "The station at this address is not the one you saved. Your sign-in was not sent. Add it as a new station.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存したステーションとは異なるため、認証情報を送信しませんでした。新しいステーションとして追加してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此地址响应的台站与保存的台站不同。未发送登录凭据，请将它添加为新台站。"
           }
         }
       }
@@ -993,6 +1681,22 @@
         }
       }
     },
+    "This code only contains an address. Turn on “Auto sign-in via QR” and scan the updated code.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この QR コードにはアドレスしか含まれていません。「QRコードで自動ログイン」をオンにし、更新されたコードをスキャンしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此二维码只有地址。请在电脑端开启「扫码自动登录」，再扫描更新后的二维码。"
+          }
+        }
+      }
+    },
     "This connection is not encrypted. Others on the way can read your sign-in. Use HTTPS or a VPN.": {
       "localizations": {
         "ja": {
@@ -1025,6 +1729,22 @@
         }
       }
     },
+    "This station allows read-only viewing. Sign in on the station page or edit the saved sign-in.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このステーションは閲覧のみ可能です。ステーションのページでログインするか、保存した認証情報を更新してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此台站允许只读查看。你可以在台站内登录，或编辑台站更新登录信息。"
+          }
+        }
+      }
+    },
     "This station was found on the local network at another address.": {
       "localizations": {
         "ja": {
@@ -1037,6 +1757,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "在局域网的另一个地址找到了这个台站。"
+          }
+        }
+      }
+    },
+    "This stops automatic sign-in and clears the web session. Unsaved edits will be discarded.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ログインを停止し、ウェブセッションを消去します。未保存の変更は破棄されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将关闭自动登录并清除网页登录状态。未保存的修改将被丢弃。"
           }
         }
       }
@@ -1073,6 +1809,38 @@
         }
       }
     },
+    "Trust and continue": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信頼して続ける"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信任并继续"
+          }
+        }
+      }
+    },
+    "Trust new certificate and continue": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい証明書を信頼して続ける"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信任新证书并继续"
+          }
+        }
+      }
+    },
     "Trust the new certificate": {
       "localizations": {
         "ja": {
@@ -1085,22 +1853,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "信任新证书"
-          }
-        }
-      }
-    },
-    "Trust this certificate": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この証明書を信頼"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "信任此证书"
           }
         }
       }
@@ -1153,6 +1905,70 @@
         }
       }
     },
+    "Turn off": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにする"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Turn off automatic sign-in?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ログインをオフにしますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭自动登录？"
+          }
+        }
+      }
+    },
+    "Turn on to save credentials on this device and sign in when connecting.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにすると、この端末に認証情報を保存し、接続時に自動ログインします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后，App 会在此设备上保存登录凭据，并在连接时自动登录。"
+          }
+        }
+      }
+    },
+    "Unlock this device and try again.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端末のロックを解除して、もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请解锁此设备后重试。"
+          }
+        }
+      }
+    },
     "Use %@": {
       "localizations": {
         "ja": {
@@ -1201,18 +2017,50 @@
         }
       }
     },
-    "Web page": {
+    "View without signing in. For more permissions, sign in on the station page.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Web ページ"
+            "value": "ログインせずに閲覧できます。操作するにはステーションのページでログインしてください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "网页"
+            "value": "无需登录即可只读查看。需要更多权限时，可在台站内登录。"
+          }
+        }
+      }
+    },
+    "Wait for the token name below the QR code before scanning. Keep this code private.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR コードの下にトークン名が表示されたらスキャンしてください。このコードを他人と共有しないでください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等二维码下方显示「已附带」和令牌名称后再扫。请勿将此码分享给他人。"
+          }
+        }
+      }
+    },
+    "Where is the QR code?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR コードはどこにありますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码在哪里？"
           }
         }
       }
@@ -1228,7 +2076,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS 不认识这个证书，自签名证书都会这样。信任前请与台站设置里显示的指纹核对。"
+            "value": "iOS 无法验证此证书，使用自签名证书时会出现这种情况。请与台站设置中的指纹核对，一致后再继续。"
           }
         }
       }

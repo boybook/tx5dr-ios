@@ -155,6 +155,27 @@ private func ok(_ body: String, headers: String = "") -> Data {
         do { _ = try await StationClient(address: address, pinned: pinned).identity(); return nil } catch StationError.connection(let error) { return error } catch { return nil }
     }
 
+    @Test func accessPolicy() async throws {
+        for (auth, expected) in [
+            (#"{"enabled":true}"#, StationIdentity.Access.loginRequired),
+            (#"{"enabled":true,"allowPublicViewing":true}"#, .guestAvailable),
+            (#"{"enabled":false,"allowPublicViewing":true}"#, .open),
+        ] {
+            let station = try await FakeStation { _ in
+                ok(#"{"identityVersion":1,"product":"tx5dr","instanceId":"9039da66-b64f-4bab-b0d6-e16d216a820e","hostVersion":"1","auth":\#(auth)}"#)
+            }
+            let identity = try await StationClient(address: station.address(tls: false), pinned: nil).identity()
+            #expect(identity.access == expected)
+            let saved = StationCredential.password(username: "user", password: "test")
+            #expect(identity.initialCredential(sharedToken: nil, saved: nil) == nil)
+            #expect(identity.initialCredential(sharedToken: nil, saved: saved) == (expected == .open ? nil : saved))
+            #expect(identity.initialCredential(sharedToken: "new", saved: saved) == (expected == .open ? nil : .token("new")))
+            #expect(CredentialChange(authEnabled: identity.authEnabled, saved: saved, selected: nil) == (expected == .open ? .keep : .remove))
+            #expect(CredentialChange(authEnabled: identity.authEnabled, saved: saved, selected: saved) == .keep)
+            #expect(CredentialChange(authEnabled: identity.authEnabled, saved: saved, selected: .token("new")) == (expected == .open ? .keep : .replace(.token("new"))))
+        }
+    }
+
     @Test func stationClient() async throws {
         let id = UUID().uuidString.lowercased()
         let station = try await FakeStation { request in
@@ -164,7 +185,7 @@ private func ok(_ body: String, headers: String = "") -> Data {
             return Data("HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\n\r\n".utf8)
         }
         let client = StationClient(address: station.address(), pinned: nil)
-        #expect(try await client.identity() == StationIdentity(instanceID: id, hostVersion: "1.2.3", authEnabled: true))
+        #expect(try await client.identity() == StationIdentity(instanceID: id, hostVersion: "1.2.3", authEnabled: true, allowPublicViewing: false))
         #expect(try await client.displayName() == "N0CALL")
         #expect(try await client.logIn(.token("good")).jwt == "a.b.c")
         await #expect(throws: StationError.credentialsRejected) { try await client.logIn(.token("bad")) }

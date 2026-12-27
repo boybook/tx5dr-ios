@@ -5,11 +5,26 @@
 (() => {
   if (window.electronAPI) return;
   const call = (command) => window.webkit.messageHandlers.stations.postMessage(command);
+  const session = location.protocol === 'http:' && location.hostname === '127.0.0.1'
+    && (location.pathname === '/' || location.pathname === '/index.html');
   window.electronAPI = Object.freeze({
-    bridge: Object.freeze({ version: 1, kind: 'remote', capabilities: Object.freeze(['stations']) }),
+    bridge: Object.freeze({ version: 1, kind: 'remote', capabilities: Object.freeze(session ? ['stations', 'stationSession'] : ['stations']) }),
     stations: Object.freeze({
       openManager: () => call('openManager'),
       getCurrent: () => call('getCurrent'),
+      ...(session && {
+        async sessionChanged(event) {
+          if (!['signedIn', 'signedOut', 'invalidated'].includes(event)) throw new Error('Unsupported event');
+          if ((event === 'signedIn') !== !!localStorage.getItem('tx5dr_jwt')) throw new Error('Session changed');
+          // Keep the once-only marker until the host has retired the injection script.
+          const marker = localStorage.getItem('tx5dr_shell_sign_in');
+          const reply = await call(event);
+          if (marker && localStorage.getItem('tx5dr_shell_sign_in') === marker) {
+            localStorage.removeItem('tx5dr_shell_sign_in');
+          }
+          return reply;
+        },
+      }),
     }),
   });
   // The Web UI makes room for a Mac window's buttons, which it recognizes by the

@@ -31,7 +31,32 @@ in the main repository). Keep these properties:
   a transmission when its client's connection closes; a suspended app would
   otherwise leave the radio keyed until the station's timeout.
 
-Credentials are stored in the Keychain (this device only, while unlocked).
+## Access and sign-in
+
+The verified identity describes access to the station. Authentication off
+permits operation, while public viewing allows anonymous read-only access.
+Older identities without `allowPublicViewing` do not promise guest access.
+The app does not save the access policy or infer the current role from it.
+
+An address scan starts a new address check. After verification, a token scan
+only fills the token field for the exact verified origin (scheme, host and
+port). It leaves the name, certificate pin and station identity intact.
+Address-only or mismatched QR codes keep the scanner open. Credential
+validation and storage still happen on save.
+
+Automatic sign-in stores a credential in the Keychain (this device only, while
+unlocked). Turning it off leaves the station's own web session intact. **Sign
+out** also clears that station's JWT and injection marker using a local blank
+page at the same loopback origin, preserving unrelated preferences. An unfinished
+sign-out blocks the next open until it is retried. Removing the station deletes
+the whole data store.
+
+The station home page can coordinate explicit sign-out through the optional
+`stationSession` capability documented in the main project's
+`docs/decisions/desktop-remote-station.md`. A web login takes precedence over
+in-flight renewal without replacing the saved credential. A renewal replaces
+only the original web session. Older web pages can only sign out of the web
+session, so use the app's Sign out to stop automatic sign-in too.
 
 ## The station's screen
 
@@ -73,12 +98,36 @@ Credentials are stored in the Keychain (this device only, while unlocked).
 
 ```bash
 ./scripts/test-stationkit.sh
-node --test scripts/test-page-audio.mjs
+node --test scripts/test-page-audio.mjs scripts/test-station-bridge.mjs
 open TX5DR.xcodeproj
 ```
 
 To run on a device, choose your team under Signing & Capabilities.
 User-visible text is in `Localizable.xcstrings`; keep `en`, `zh-Hans` and `ja` complete.
+
+## TestFlight
+
+Use the Release target for `com.tx5dr.ios`. Increment `CURRENT_PROJECT_VERSION`
+in both configurations before archiving. Install the Apple Distribution
+identity and the TX5DR App Store profile in Xcode. Set `DEVELOPMENT_TEAM` and
+`ASC_KEY_PATH` (an App Store Connect API key outside the checkout).
+Team keys also need `ASC_ISSUER_ID`. The key ID defaults to the suffix of
+`ApiKey_<id>.p8` or `AuthKey_<id>.p8`.
+
+```sh
+export TX5DR_RELEASE_DIR="$PWD/build/$(git rev-parse --short HEAD)"
+./scripts/test-stationkit.sh
+node --test scripts/test-*.mjs
+./scripts/testflight.sh archive
+./scripts/testflight.sh validate
+# Run separately when ready to deliver this exact IPA.
+./scripts/testflight.sh upload
+```
+
+The script preserves the archive, dSYMs, IPA and checksum. Check the build
+number and testing group in App Store Connect after processing. Uploading
+does not submit the app for App Store review or create an external beta group.
+If delivery is interrupted, check the upload status before trying again.
 
 ## License
 

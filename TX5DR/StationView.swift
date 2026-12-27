@@ -290,23 +290,9 @@ private struct FailureView: View {
 
     var body: some View {
         List {
-            Section { ProblemText(problem: problem) }
-            switch problem {
-            case .certificateUntrusted(let certificate):
-                Section {
-                    FingerprintView(title: "SHA-256 fingerprint", fingerprint: certificate.fingerprint)
-                    Button("Trust this certificate") { connection.trust(certificate.fingerprint) }
-                }
-            case .certificateChanged(let old, let new):
-                Section {
-                    FingerprintView(title: "Trusted before", fingerprint: old)
-                    FingerprintView(title: "Presented now", fingerprint: new.fingerprint)
-                    Button("Trust the new certificate", role: .destructive) { connection.trust(new.fingerprint) }
-                }
-            case .localNetworkDenied:
+            StationProblemSection(problem: problem) { connection.trust($0) }
+            if problem == .localNetworkDenied {
                 Section { Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) } }
-            default:
-                EmptyView()
             }
             if problem.suggestsMove, let address = library.newAddress(of: connection.profile) {
                 Section {
@@ -315,7 +301,9 @@ private struct FailureView: View {
                     Text("This station was found on the local network at another address.")
                 }
             }
-            Section { Button("Try again", systemImage: "arrow.clockwise") { connection.open() } }
+            if problem.certificateReview == nil {
+                Section { Button("Try again", systemImage: "arrow.clockwise") { connection.open() } }
+            }
         }
     }
 }

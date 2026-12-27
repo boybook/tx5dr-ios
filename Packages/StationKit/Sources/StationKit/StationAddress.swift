@@ -66,6 +66,19 @@ public struct StationInput: Equatable, Sendable {
     public let address: StationAddress
     public let token: String?
 
+    public enum TokenScanError: Error, Equatable { case invalidCode, missingToken, differentAddress }
+
+    /// A credential scan must never redirect the verified station or silently
+    /// transfer a credential from another origin, even on the same LAN.
+    public static func token(from code: String, for station: StationAddress) throws(TokenScanError) -> String {
+        guard let link = try? parse(code) else { throw .invalidCode }
+        guard let token = link.token, !token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw .missingToken
+        }
+        guard link.address == station else { throw .differentAddress }
+        return token
+    }
+
     public static func parse(_ input: String) throws -> StationInput {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw ParseError.empty }

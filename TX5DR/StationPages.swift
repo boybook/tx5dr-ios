@@ -47,6 +47,8 @@ final class StationPages: NSObject {
     private(set) var needsStationsButton = false
 
     /// The main page could not be loaded.
+    enum SessionEvent: String { case signedIn, signedOut, invalidated }
+    @ObservationIgnored var onSessionEvent: ((SessionEvent) throws -> Bool)?
     @ObservationIgnored var onFailure: (StationProblem) -> Void = { _ in }
     /// The system took the microphone away, for a call or Siri, while a page was using it.
     @ObservationIgnored var onMicrophoneLost: () -> Void = {}
@@ -219,6 +221,18 @@ final class StationPages: NSObject {
         stack.removeAll()
     }
 
+    /// Update only the session the app originally injected. A simultaneous
+    /// web sign-in or sign-out wins even before its message reaches Swift.
+    func replaceSession(_ old: StationSession, with renewed: StationSession) async -> Bool {
+        guard let view = stack.first?.webView, let url = view.url, isStation(url) else { return false }
+        let replaced = try? await view.callAsyncJavaScript("""
+            if (location.origin !== originURL || localStorage.getItem('tx5dr_jwt') !== previous) return false;
+            localStorage.setItem('tx5dr_jwt', fresh);
+            return true;
+            """, arguments: ["originURL": origin, "previous": old.jwt, "fresh": renewed.jwt], in: nil, contentWorld: .defaultClient)
+        return replaced as? Bool == true
+    }
+
     func reloadAll() {
         for page in stack { page.webView.reload() }
     }
@@ -306,7 +320,17 @@ final class StationPages: NSObject {
 
 extension StationPages {
     /// Commands of `station-bridge.js`. A page that asks which station it belongs to has a station menu.
-    fileprivate func handleStationCommand(_ command: String) -> [String: Any]? {
+    fileprivate func handleStationCommand(_ command: String, message: WKScriptMessage) -> [String: Any]? {
+        let source = message.frameInfo.securityOrigin
+        guard source.protocol == "http", source.host == "127.0.0.1", source.port == Int(port),
+              let view = message.webView, stack.contains(where: { $0.webView === view }),
+              let url = view.url, isStation(url) else { return nil }
+        if let event = SessionEvent(rawValue: command) {
+            guard let sourceURL = message.frameInfo.request.url, isStation(sourceURL),
+                  ["/", "/index.html"].contains(sourceURL.path), url.path == sourceURL.path, let onSessionEvent,
+                  let automatic = try? onSessionEvent(event) else { return nil }
+            return ["automaticSignIn": automatic]
+        }
         switch command {
         case "getCurrent":
             offersStations = true
@@ -335,7 +359,7 @@ private final class StationReceiver: NSObject, WKScriptMessageHandlerWithReply {
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) async -> (Any?, String?) {
         guard message.frameInfo.isMainFrame, let command = message.body as? String,
-              let reply = pages?.handleStationCommand(command) else { return (nil, "unsupported") }
+              let reply = pages?.handleStationCommand(command, message: message) else { return (nil, "unsupported") }
         return (reply, nil)
     }
 }
