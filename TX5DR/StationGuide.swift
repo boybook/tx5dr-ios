@@ -128,6 +128,7 @@ struct StationWelcome<Nearby: View>: View {
 /// connection to the handheld device is wireless.
 private struct StationDiagram: View {
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
     private let tablet = UIDevice.current.userInterfaceIdiom == .pad
     private let signal = Color(red: 1, green: 0.36, blue: 0.34)
     private var graphite: Color { Color(white: scheme == .dark ? 0.55 : 0.35) }
@@ -152,6 +153,9 @@ private struct StationDiagram: View {
                     .scaleEffect(frame.size.width / 360, anchor: .topLeading)
                 }
             }
+            // Dim the finished illustration together so overlapping layers stay opaque.
+            .compositingGroup()
+            .opacity(scheme == .dark && contrast == .standard ? 0.72 : 1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("The radio connects to a computer running TX-5DR. This device connects to that computer over the network.")
     }
